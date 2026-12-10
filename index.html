@@ -9,9 +9,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Belleza&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=6">
-<link rel="preload" as="script" href="js/models/mclaren-720s-spider.js?v=30" media="(min-width: 761px)">
-<link rel="preload" as="script" href="js/models/mclaren-720s-spider-m.js?v=30" media="(max-width: 760px)">
+<link rel="stylesheet" href="css/style.css?v=8">
+<script src="js/models/sizes.js?v=31"></script>
+<script src="js/modelload.js?v=31"></script>
+<script>/* de eerste auto alvast ophalen: telefoon krijgt de lichtere versie */
+(function(){var k="mclaren-720s-spider"+(window.matchMedia&&window.matchMedia("(max-width: 760px)").matches?"-m":"");window.BV_FIRST=BVLoad("js/models/"+k+".js?v=30",(window.BV_SIZES||{})[k]);})();</script>
 </head>
 <body class="lw">
 
@@ -77,11 +79,13 @@
   </div>
   <div class="fade" id="fade" aria-hidden="true"></div>
   <div class="flash" id="flash" aria-hidden="true"></div>
-  <div class="loader" id="loader" hidden role="status" aria-live="polite">
-    <div class="ld-ring"></div>
-    <div class="ld-bar"><b></b></div>
-    <p id="ldText"></p>
+  <div class="loader on" id="loader" role="status">
+    <div class="ld-logo" aria-hidden="true"><p class="wordmark"><b>Louwman</b><span>Exclusive</span></p><p class="wordmark ld-fill"><b>Louwman</b><span>Exclusive</span></p></div>
+    <b class="ld-pct" id="ldPct" aria-hidden="true">0%</b>
+    <p id="ldText" aria-live="polite">McLaren 720S Spider wordt geladen</p>
   </div>
+  <script>/* laadscherm staat er meteen: het percentage loopt al voordat de rest van de site klaar is */
+  (function(){var r=window.BV_FIRST,l=document.getElementById('loader'),e=document.getElementById('ldPct');if(!r||!l)return;r.cb=function(){if(r.size&&r.loaded){var v=Math.min(94,r.loaded/r.size*94);l.style.setProperty('--p',v.toFixed(1));e.textContent=Math.round(v)+'%';}};r.cb();})();</script>
 </section>
 
 <!-- ============ ZEKERHEDEN ============ -->
@@ -187,6 +191,6 @@
 <script src="js/carbuilder.js?v=5"></script>
 <script src="js/drive.js?v=2"></script>
 <script src="js/env.js?v=6"></script>
-<script src="js/app.js?v=10"></script>
+<script src="js/app.js?v=12"></script>
 </body>
 </html>
